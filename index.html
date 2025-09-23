@@ -220,8 +220,8 @@
     }
 
     // wave interval: long early, short later (but gentle)
-    const minInterval = 2300;
-    const maxInterval = 10000;
+    const minInterval = 1300;
+    const maxInterval = 9000;
     const waveInterval = clamp(Math.round(10000 - lvl*120), minInterval, maxInterval);
     nextWave = nowT() + waveInterval;
   }
@@ -230,7 +230,7 @@
   function spawnCentipede(lvl){
     const segCount = 13 + Math.min(45, Math.floor(lvl/2) + ri(0,3));
     const startX = ri(60, innerWidth-60);
-    const head = { x: startX, y: 40, vx: 5 + Math.random()*22 + lvl*0.4, vy: 85 + Math.random()*6 + lvl*0.18, phase: Math.random()*Math.PI*2, amp: 29 + Math.min(75, lvl*2.4) };
+    const head = { x: startX-50, y: 40, vx: 5 + Math.random()*22 + lvl*0.4, vy: 85 + Math.random()*6 + lvl*0.18, phase: Math.random()*Math.PI*2, amp: 29 + Math.min(75, lvl*2.4) };
     const segSpacing = 12;
     const path = [];
     for(let i=0;i<Math.ceil(segCount*segSpacing)+51;i++) path.push({x: head.x, y: head.y + i*4});
@@ -244,11 +244,11 @@
       const cent = centipedes[ci];
       if(!cent.alive){ centipedes.splice(ci,1); continue; }
       // Serpentine horizontal movement + steady downward drift
-      cent.head.phase += dt * 0.07 * (1+cent.speed*0.07);
+      cent.head.phase += dt * 0.13 * (1+cent.speed*0.13);
       cent.head.x += Math.cos(cent.head.phase) * cent.head.amp * dt * 0.20 + (cent.head.vx * dt);
-      cent.head.y += cent.head.vy * dt * (1 + cent.speed*0.07);
+      cent.head.y += cent.head.vy * dt * (1 + cent.speed*0.13);
       cent.path.push({x: cent.head.x, y: cent.head.y});
-      const maxPath = 2000; if(cent.path.length > maxPath) cent.path.splice(0, cent.path.length - maxPath);
+      const maxPath = 3000; if(cent.path.length > maxPath) cent.path.splice(0, cent.path.length - maxPath);
       for(let s = 0; s < cent.segments.length; s++){
         const targetIndex = Math.max(0, cent.path.length - 1 - s * cent.segSpacing);
         const p = cent.path[targetIndex] || cent.path[cent.path.length-1];
@@ -394,13 +394,13 @@
       if(!e.alive){ if(!e.deadAt) e.deadAt = now; continue; }
       if(!e.spawnedAt) e.spawnedAt = now;
       e.age = (now - e.spawnedAt);
-      if(e.dive && e.diveTimer <= 0 && Math.random() < 0.003){ e.diveTimer = 400 + Math.random()*1000; e.targetPhase = Math.random(); }
+      if(e.dive && e.diveTimer <= 0 && Math.random() < 0.007){ e.diveTimer = 400 + Math.random()*1000; e.targetPhase = Math.random(); }
       if(e.dive && e.diveTimer > 0){
         e.diveTimer -= dt*1000;
         const dx = (player.x - e.x), dy = (player.y - e.y);
         const dist = Math.max(20, Math.hypot(dx,dy));
-        const vx = dx/dist * (150 + Math.random()*40 + lvl*3);
-        const vy = dy/dist * (150 + Math.random()*40 + lvl*2.5);
+        const vx = dx/dist * (175 + Math.random()*40 + lvl*3);
+        const vy = dy/dist * (175 + Math.random()*40 + lvl*2.5);
         e.x += vx * dt; e.y += vy * dt;
       } else {
         if(e.pattern === 0){
@@ -491,7 +491,7 @@
         if(!s.alive) continue;
         if(Math.abs(L.x - s.x) < 18 && Math.abs(L.y - s.y) < 18){
           if(s.type === 'pickup'){ player.missileAmmo = Math.min(12, player.missileAmmo + 3); if(actx) sfx.extra(); updateHUD(); }
-          else if(s.type === 'comet'){ lives = Math.min(6, lives + 1); if(actx) sfx.comet(); updateHUD(); }
+          else if(s.type === 'comet'){ lives = Math.min(9, lives + 1); if(actx) sfx.comet(); updateHUD(); }
           s.alive = false; L.life = -1;
         }
       }
@@ -630,6 +630,7 @@
 </script>
 </body>
 </html>
+
 
 
 
