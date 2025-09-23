@@ -394,13 +394,13 @@
       if(!e.alive){ if(!e.deadAt) e.deadAt = now; continue; }
       if(!e.spawnedAt) e.spawnedAt = now;
       e.age = (now - e.spawnedAt);
-      if(e.dive && e.diveTimer <= 0 && Math.random() < 0.003){ e.diveTimer = 600 + Math.random()*1000; e.targetPhase = Math.random(); }
+      if(e.dive && e.diveTimer <= 0 && Math.random() < 0.003){ e.diveTimer = 400 + Math.random()*1000; e.targetPhase = Math.random(); }
       if(e.dive && e.diveTimer > 0){
         e.diveTimer -= dt*1000;
         const dx = (player.x - e.x), dy = (player.y - e.y);
         const dist = Math.max(20, Math.hypot(dx,dy));
-        const vx = dx/dist * (100 + Math.random()*40 + lvl*3);
-        const vy = dy/dist * (100 + Math.random()*40 + lvl*2.5);
+        const vx = dx/dist * (150 + Math.random()*40 + lvl*3);
+        const vy = dy/dist * (150 + Math.random()*40 + lvl*2.5);
         e.x += vx * dt; e.y += vy * dt;
       } else {
         if(e.pattern === 0){
@@ -630,6 +630,7 @@
 </script>
 </body>
 </html>
+
 
 
 
