@@ -112,9 +112,9 @@
   initStars(); addEventListener('resize', initStars);
 
   // ---------- draw helpers ----------
-  function strokeFill(fill, stroke, w=2){ g.fillStyle=fill; g.strokeStyle=stroke; g.lineWidth=w; }
+  function strokeFill(fill, stroke, w=3){ g.fillStyle=fill; g.strokeStyle=stroke; g.lineWidth=w; }
   function drawPlayer(x,y,t){
-    strokeFill('#2d9cff','#05294d',2.6);
+    strokeFill('#2d9cff','#05294d',2.9);
     g.beginPath(); g.moveTo(x, y-18); g.lineTo(x+16,y+16); g.lineTo(x-16,y+16); g.closePath(); g.fill(); g.stroke();
     strokeFill('#1a6fff','#05294d',2);
     g.beginPath(); g.moveTo(x-22,y+8); g.lineTo(x-10,y+4); g.lineTo(x-12,y+16); g.closePath(); g.fill(); g.stroke();
@@ -134,7 +134,7 @@
     switch(type){
       case 'ufo':
         strokeFill('#c9ccff','#444',2);
-        g.beginPath(); g.ellipse(x,y,15,10,0,0,Math.PI*2); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(x,y,30,25,0,0,Math.PI*2); g.fill(); g.stroke();
         strokeFill('#8ff','#055',2); g.beginPath(); g.arc(x,y-8,9,0,Math.PI,true); g.fill(); g.stroke();
         strokeFill('#fff','#000',1); g.beginPath(); g.ellipse(x,y-9,3,7,0,0,Math.PI*2); g.fill(); g.stroke();
         break;
@@ -630,6 +630,7 @@
 </script>
 </body>
 </html>
+
 
 
 
